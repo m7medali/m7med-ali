@@ -67,9 +67,50 @@ footer{padding:28px 0 40px;text-align:center;color:var(--muted);border-top:1px s
 .lang button{font:inherit;font-size:.85rem;font-weight:600;background:none;border:0;color:var(--muted);padding:2px 11px;border-radius:999px;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--accent);color:#04101f}
 [dir=ltr] .hero h1{line-height:1.25}
+
+/* motion */
+nav a{position:relative}
+nav a::after{content:"";position:absolute;inset-inline:0;bottom:0;height:2px;background:var(--accent);transform:scaleX(0);transition:transform .3s}
+nav a.on{color:var(--text)}
+nav a.on::after{transform:scaleX(1)}
+#bar{position:fixed;top:env(safe-area-inset-top,0px);inset-inline:0;height:3px;z-index:9;background:var(--accent);transform-origin:left;transform:scaleX(var(--s,0))}
+[dir=rtl] #bar{transform-origin:right}
+h2::after{content:"";display:block;width:56px;height:3px;border-radius:3px;background:var(--accent);margin-top:8px}
+.card,.work{transition:transform .3s,border-color .3s,box-shadow .3s}
+:is(.card,.work):hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 16px 30px -16px rgba(79,140,255,.55)}
+.tl{position:relative}
+.tl::after{content:"";position:absolute;top:0;bottom:0;inset-inline-start:-2px;width:2px;background:var(--accent);transform-origin:top;transform:scaleY(var(--p,1))}
+@media(prefers-reduced-motion:no-preference){
+.photo{animation:fl 6s ease-in-out infinite,gl 4s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-8px)}}
+@keyframes gl{50%{box-shadow:0 0 42px 6px rgba(79,140,255,.35)}}
+.cta .btn:not(.alt){position:relative}
+.cta .btn:not(.alt)::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid var(--wa);animation:rg 2.4s ease-out infinite;pointer-events:none}
+@keyframes rg{from{opacity:.7;transform:scale(1)}to{opacity:0;transform:scale(1.2,1.6)}}
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.done{transition:transform .3s,border-color .3s,box-shadow .3s,opacity .3s}
+.js .rv.in:is(.card,.work):hover{transform:translateY(-6px)}
+.js h2.rv:not(.in)::after{width:0}
+h2::after{transition:width .8s .25s}
+.js .tl li::before{background:var(--line);transition:background .5s,box-shadow .5s}
+.js .tl li.in::before{background:var(--accent);box-shadow:0 0 0 6px rgba(79,140,255,.22)}
+}
+
+/* watermark */
+.wm{position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none;user-select:none}
+.wm-in{position:absolute;inset:-35%;transform:rotate(-16deg);display:flex;flex-direction:column;justify-content:center;gap:2rem}
+.wm-row{display:flex;gap:3.2rem;width:max-content;margin-inline:auto;white-space:nowrap;font-weight:800;font-size:clamp(1.4rem,4.2vw,3rem);color:var(--text);opacity:.05}
+@media(prefers-reduced-motion:no-preference){
+.wm-row{animation:dr 90s linear infinite alternate}
+.wm-row:nth-child(even){animation-direction:alternate-reverse}
+@keyframes dr{from{transform:translateX(-5rem)}to{transform:translateX(5rem)}}
+}
 </style>
 </head>
 <body id="top">
+<div class="wm" aria-hidden="true"><div class="wm-in"><div class="wm-row"><span>إدارة المبيعات</span><span>التسويق الرقمي</span><span>إدارة الصفقات</span><span>علاقات العملاء</span><span>التفاوض</span><span>توزيع المواد الغذائية</span><span>إدارة الفروع</span><span>العلاقات العامة</span><span>استشارات المبيعات</span><span>التقنية والشبكات</span></div></div></div>
+<script>(function(){var r=document.querySelector(".wm-row"),p=r.parentNode,k=[].slice.call(r.children),n=k.length;for(var i=1;i<12;i++){var c=r.cloneNode(false);for(var j=0;j<n;j++)c.appendChild(k[(i*3+j)%n].cloneNode(true));p.appendChild(c)}})();</script>
 <header>
   <div class="wrap">
     <a class="brand" href="#top">محمد علي رضوان</a>
@@ -159,6 +200,13 @@ footer{padding:28px 0 40px;text-align:center;color:var(--muted);border-top:1px s
 (function(){
 var N="Mohamed Ali Radwan";
 var R=[
+["إدارة الصفقات","Deal Management","Gestion des transactions"],
+["علاقات العملاء","Client Relations","Relations clients"],
+["التفاوض","Negotiation","Négociation"],
+["توزيع المواد الغذائية","Food Distribution","Distribution alimentaire"],
+["إدارة الفروع","Branch Management","Gestion de succursales"],
+["العلاقات العامة","Public Relations","Relations publiques"],
+["استشارات المبيعات","Sales Consulting","Conseil en ventes"],
 ["محمد علي رضوان | مدير مبيعات – بريدة، القصيم",N+" | Sales Manager – Buraydah, Qassim",N+" | Directeur des ventes – Buraydah, Qassim"],
 ["محمد علي رضوان، مدير مبيعات بخبرة 8 سنوات في توزيع المواد الغذائية، ومعرفة بالتسويق الرقمي والتقنية. بريدة، القصيم.",N+", sales manager with 8 years of experience in food distribution, plus digital marketing and tech skills. Buraydah, Qassim.",N+", directeur des ventes avec 8 ans d'expérience dans la distribution alimentaire, et des compétences en marketing digital et en technologie. Buraydah, Qassim."],
 ["محمد علي رضوان | مدير مبيعات",N+" | Sales Manager",N+" | Directeur des ventes"],
@@ -232,6 +280,28 @@ try{localStorage.setItem("lang",l)}catch(e){}
 document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){set(b.dataset.l)})});
 var s="ar";try{s=localStorage.getItem("lang")||"ar"}catch(e){}
 if(s!=="ar"&&idx[s])set(s);
+})();
+</script>
+<script>
+(function(){
+if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
+var d=document,h=d.documentElement,t=0;h.classList.add('js');
+function q(a,r){return[].slice.call((r||d).querySelectorAll(a))}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;el.classList.add('in');io.unobserve(el);setTimeout(function(){el.style.removeProperty('--d');el.classList.add('done')},1400)})},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+q('section .wrap').forEach(function(w){var j=0;[].slice.call(w.children).forEach(function(el){
+if(el.matches('.grid,.works,.tl,.contact')){[].slice.call(el.children).forEach(function(k,i){k.classList.add('rv');k.style.setProperty('--d',(i*.1)+'s');io.observe(k)})}
+else{el.classList.add('rv');el.style.setProperty('--d',(j++*.08)+'s');io.observe(el)}})});
+var b=d.createElement('div');b.id='bar';d.body.appendChild(b);
+var tl=d.querySelector('.tl');
+function sc(){var m=h.scrollHeight-innerHeight;h.style.setProperty('--s',m>0?scrollY/m:0);
+if(tl){var r=tl.getBoundingClientRect();tl.style.setProperty('--p',Math.max(0,Math.min(1,(innerHeight*.65-r.top)/r.height)))}}
+addEventListener('scroll',function(){if(!t){t=1;requestAnimationFrame(function(){t=0;sc()})}},{passive:true});sc();
+var L=q('nav a[href^="#"]');
+var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)L.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})})},{rootMargin:'-45% 0px -50% 0px'});
+q('main section').forEach(function(x){so.observe(x)});
+q('.stats b').forEach(function(el){var m=el.textContent.match(/^(\d+)(.*)$/);if(!m)return;var n=+m[1],suf=m[2],t0=0;el.textContent='0'+suf;
+function f(ts){t0=t0||ts;var p=Math.min(1,(ts-t0)/1400);el.textContent=Math.round(n*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(f)}
+setTimeout(function(){requestAnimationFrame(f)},500)});
 })();
 </script>
 </body>
