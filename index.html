@@ -45,7 +45,7 @@ section{padding:52px 0;border-top:1px solid var(--line)}
 h2{font-size:1.7rem;font-weight:800;margin-bottom:20px}
 p{max-width:44em;color:var(--muted)}
 .tl{list-style:none;padding:0;border-inline-start:2px solid var(--line);margin-inline-start:6px}
-.tl li{position:relative;padding:0 22px 26px 0}
+.tl li{position:relative;padding:0 0 26px;padding-inline-start:22px}
 .tl li::before{content:"";position:absolute;inset-inline-start:-8px;top:10px;width:14px;height:14px;border-radius:50%;background:var(--accent)}
 .tl h3{font-size:1.1rem}
 .tl small{color:var(--accent);display:block}
@@ -63,6 +63,10 @@ p{max-width:44em;color:var(--muted)}
 .work p{font-size:.95rem}
 footer{padding:28px 0 40px;text-align:center;color:var(--muted);border-top:1px solid var(--line);font-size:.9rem}
 @media(prefers-reduced-motion:no-preference){.hero .wrap{animation:in .7s ease-out both}@keyframes in{from{opacity:0;transform:translateY(14px)}}}
+.lang{display:flex;gap:2px;flex-shrink:0;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{font:inherit;font-size:.85rem;font-weight:600;background:none;border:0;color:var(--muted);padding:2px 11px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--accent);color:#04101f}
+[dir=ltr] .hero h1{line-height:1.25}
 </style>
 </head>
 <body id="top">
@@ -72,6 +76,9 @@ footer{padding:28px 0 40px;text-align:center;color:var(--muted);border-top:1px s
     <nav aria-label="الأقسام">
       <a href="#about">عنّي</a><a href="#work">خبراتي</a><a href="#projects">أعمالي</a><a href="#skills">مهاراتي</a><a href="#contact">تواصل</a>
     </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-l="ar" aria-pressed="true">عربي</button><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="fr" aria-pressed="false">FR</button>
+    </div>
   </div>
 </header>
 
@@ -148,5 +155,84 @@ footer{padding:28px 0 40px;text-align:center;color:var(--muted);border-top:1px s
 </main>
 
 <footer>© 2026 محمد علي رضوان · بريدة، القصيم</footer>
+<script>
+(function(){
+var N="Mohamed Ali Radwan";
+var R=[
+["محمد علي رضوان | مدير مبيعات – بريدة، القصيم",N+" | Sales Manager – Buraydah, Qassim",N+" | Directeur des ventes – Buraydah, Qassim"],
+["محمد علي رضوان، مدير مبيعات بخبرة 8 سنوات في توزيع المواد الغذائية، ومعرفة بالتسويق الرقمي والتقنية. بريدة، القصيم.",N+", sales manager with 8 years of experience in food distribution, plus digital marketing and tech skills. Buraydah, Qassim.",N+", directeur des ventes avec 8 ans d'expérience dans la distribution alimentaire, et des compétences en marketing digital et en technologie. Buraydah, Qassim."],
+["محمد علي رضوان | مدير مبيعات",N+" | Sales Manager",N+" | Directeur des ventes"],
+["8 سنوات في مبيعات وتوزيع المواد الغذائية. تواصل معي على واتساب.","8 years in food sales and distribution. Contact me on WhatsApp.","8 ans dans la vente et la distribution alimentaire. Contactez-moi sur WhatsApp."],
+["محمد علي رضوان",N,N],
+["صورة محمد علي رضوان","Photo of "+N,"Photo de "+N],
+["الأقسام","Sections","Sections"],
+["عنّي","About me","À propos"],
+["خبراتي","Experience","Expérience"],
+["أعمالي","My work","Mes réalisations"],
+["مهاراتي","Skills","Compétences"],
+["تواصل","Contact","Contact"],
+["مدير مبيعات · بريدة، القصيم","Sales Manager · Buraydah, Qassim","Directeur des ventes · Buraydah, Qassim"],
+["مبيعات منظمة، وفريق شغّال، ونتيجة بتظهر في الأرقام.","Organized sales, a team that delivers, and results you can see in the numbers.","Des ventes bien organisées, une équipe efficace et des résultats visibles dans les chiffres."],
+["أنا محمد علي رضوان. بدأت مندوب مبيعات وبقيت مدير مبيعات في شركة لتوزيع المواد الغذائية، ودلوقتي بدير فرع سوبر ماركت في حي الضاحي ببريدة.","I'm "+N+". I started as a sales representative and became a sales manager at a food distribution company. Today I manage a supermarket branch in the Al-Dahi district of Buraydah.","Je suis "+N+". J'ai débuté comme commercial avant de devenir directeur des ventes dans une entreprise de distribution alimentaire. Aujourd'hui, je dirige une succursale de supermarché dans le quartier d'Al-Dahi, à Buraydah."],
+["كلّمني على واتساب","Chat with me on WhatsApp","Discutons sur WhatsApp"],
+["شوف خبراتي","See my experience","Voir mon expérience"],
+["سنوات في المبيعات","years in sales","ans dans la vente"],
+["سنوات في التسويق الرقمي","years in digital marketing","ans en marketing digital"],
+["اشتغلت في التجارة والمبيعات من مندوب لمدير مبيعات، وعندي 8 سنوات خبرة في المجال. ومعايا خلفية تقنية من دراسة علوم الحاسب والعمل كمسؤول IT، وخبرة في الشبكات المنزلية وتركيب كاميرات المراقبة والتسويق الرقمي. بتعوّد على الشغل تحت الضغط، وبحب أحقق نتيجة في كل حاجة بعملها.","I've worked in trade and sales, moving from sales representative to sales manager, with 8 years of experience in the field. I also have a tech background: I studied computer science, worked as an IT administrator, and have experience in home networking, CCTV installation and digital marketing. I'm used to working under pressure, and I like to deliver results in everything I do.","J'ai travaillé dans le commerce et la vente, de commercial à directeur des ventes, avec 8 ans d'expérience dans le domaine. J'ai aussi un profil technique : études en informatique, poste d'administrateur IT, et expérience en réseaux domestiques, installation de caméras de surveillance et marketing digital. J'ai l'habitude de travailler sous pression et j'aime obtenir des résultats dans tout ce que je fais."],
+["أكتوبر 2025 – الآن","October 2025 – Present","Octobre 2025 – Aujourd'hui"],
+["مدير فرع سوبر ماركت","Supermarket Branch Manager","Directeur de succursale de supermarché"],
+["شركة بسل للمواد الغذائية · بريدة، حي الضاحي، السعودية","Basl Food Company · Al-Dahi district, Buraydah, Saudi Arabia","Société Basl des produits alimentaires · quartier d'Al-Dahi, Buraydah, Arabie saoudite"],
+["كاشير سوبر ماركت","Supermarket Cashier","Caissier de supermarché"],
+["مصر","Egypt","Égypte"],
+["مدير مبيعات","Sales Manager","Directeur des ventes"],
+["شركة لتوزيع المواد الغذائية · الدار البيضاء، المغرب","Food distribution company · Casablanca, Morocco","Entreprise de distribution alimentaire · Casablanca, Maroc"],
+["مندوب مبيعات","Sales Representative","Commercial"],
+["IT Administrator","IT Administrator","Administrateur informatique"],
+["كوبي سنتر لخدمات الكمبيوتر والإنترنت · الإسماعيلية، مصر","Copy Center for computer and internet services · Ismailia, Egypt","Copy Center, services informatiques et Internet · Ismaïlia, Égypte"],
+["فيديو كرتوني لخدمة التوصيل","Cartoon video for the delivery service","Vidéo d'animation pour le service de livraison"],
+["سوبر ماركت صح، فرع الضاحي. من طلب العميل لحد باب البيت، مع مواعيد الخدمة من 1 ظهراً لـ1 صباحاً.","SAH Super Market, Al-Dahi branch. From the customer's order to their front door, with service hours from 1 PM to 1 AM.","SAH Super Market, succursale d'Al-Dahi. De la commande du client jusqu'à sa porte, avec un service de 13 h à 1 h du matin."],
+["إعلان خدمة التوصيل لحالة واتساب","Delivery service ad for WhatsApp status","Annonce du service de livraison pour statut WhatsApp"],
+["إعلان واتساب للتوصيل","WhatsApp delivery ad","Annonce WhatsApp pour la livraison"],
+["تصميم إعلان لحالة واتساب بلوجو سوبر ماركت صح.","An ad designed for WhatsApp status using the SAH Super Market logo.","Annonce conçue pour le statut WhatsApp avec le logo de SAH Super Market."],
+["إدارة المبيعات","Sales Management","Gestion des ventes"],
+["من مندوب لمدير مبيعات، في توزيع المواد الغذائية وإدارة فروع السوبر ماركت.","From sales representative to sales manager, in food distribution and supermarket branch management.","De commercial à directeur des ventes, dans la distribution alimentaire et la gestion de succursales de supermarché."],
+["التسويق الرقمي","Digital Marketing","Marketing digital"],
+["أكتر من 10 سنوات خبرة في التسويق عبر الإنترنت.","Over 10 years of experience in online marketing.","Plus de 10 ans d'expérience en marketing en ligne."],
+["التقنية والشبكات","Tech and Networking","Technologie et réseaux"],
+["شبكات منزلية وتركيب كاميرات مراقبة، وخلفية IT.","Home networks, CCTV camera installation, and an IT background.","Réseaux domestiques, installation de caméras de surveillance et profil IT."],
+["اللغات","Languages","Langues"],
+["العربية لغتي الأم، الإنجليزية جيدة، والفرنسية مقبولة.","Arabic is my native language, English is good, and French is fair.","L'arabe est ma langue maternelle, l'anglais est bon et le français est moyen."],
+["بكالوريوس علوم الحاسب وتكنولوجيا المعلومات، كلية الحاسبات والمعلومات، القاهرة.","BSc in Computer Science and Information Technology, Faculty of Computers and Information, Cairo.","Licence en informatique et technologies de l'information, Faculté des ordinateurs et de l'information, Le Caire."],
+["تواصل معايا","Get in touch","Me contacter"],
+["ابعتلي على واتساب أو إيميل، وهرد عليك في أقرب وقت.","Message me on WhatsApp or by email and I'll reply as soon as I can.","Écrivez-moi sur WhatsApp ou par e-mail, je vous répondrai dès que possible."],
+["واتساب","WhatsApp","WhatsApp"],
+["© 2026 محمد علي رضوان · بريدة، القصيم","© 2026 "+N+" · Buraydah, Qassim","© 2026 "+N+" · Buraydah, Qassim"]
+];
+var WA=["","Hello Mohamed, I saw your website and I'd like to get in touch.","Bonjour Mohamed, j'ai vu votre site et j'aimerais vous contacter."];
+function k(s){return s.replace(/[\u064B-\u0652\u0670]/g,"").replace(/\s+/g," ").trim()}
+var D={};R.forEach(function(r){D[k(r[0])]=r});
+var idx={en:1,fr:2},items=[];
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+while(n=w.nextNode()){var t=k(n.nodeValue);if(t&&D[t])items.push({n:n,o:n.nodeValue,r:D[t]})}
+var at=[];
+document.querySelectorAll('[alt],[aria-label],meta[name=description],meta[property^="og:"]').forEach(function(e){
+["alt","aria-label","content"].forEach(function(a){var v=e.getAttribute(a);if(v&&D[k(v)])at.push({e:e,a:a,o:v,r:D[k(v)]})})});
+var tt=document.title,tr=D[k(tt)];
+var wa=[].slice.call(document.querySelectorAll('a[href^="https://wa.me/966553907734?text="]')).map(function(e){return{e:e,o:e.getAttribute("href")}});
+function set(l){
+var i=idx[l];
+items.forEach(function(x){x.n.nodeValue=i?x.r[i]:x.o});
+at.forEach(function(x){x.e.setAttribute(x.a,i?x.r[i]:x.o)});
+if(tr)document.title=i?tr[i]:tt;
+wa.forEach(function(x){x.e.setAttribute("href",i?"https://wa.me/966553907734?text="+encodeURIComponent(WA[i]):x.o)});
+var h=document.documentElement;h.lang=l;h.dir=l==="ar"?"rtl":"ltr";
+document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});
+try{localStorage.setItem("lang",l)}catch(e){}
+}
+document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){set(b.dataset.l)})});
+var s="ar";try{s=localStorage.getItem("lang")||"ar"}catch(e){}
+if(s!=="ar"&&idx[s])set(s);
+})();
+</script>
 </body>
 </html>
