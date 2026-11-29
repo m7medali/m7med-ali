@@ -96,21 +96,9 @@ h2::after{transition:width .8s .25s}
 .js .tl li::before{background:var(--line);transition:background .5s,box-shadow .5s}
 .js .tl li.in::before{background:var(--accent);box-shadow:0 0 0 6px rgba(79,140,255,.22)}
 }
-
-/* watermark */
-.wm{position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none;user-select:none}
-.wm-in{position:absolute;inset:-35%;transform:rotate(-16deg);display:flex;flex-direction:column;justify-content:center;gap:2rem}
-.wm-row{display:flex;gap:3.2rem;width:max-content;margin-inline:auto;white-space:nowrap;font-weight:800;font-size:clamp(1.4rem,4.2vw,3rem);color:var(--text);opacity:.05}
-@media(prefers-reduced-motion:no-preference){
-.wm-row{animation:dr 90s linear infinite alternate}
-.wm-row:nth-child(even){animation-direction:alternate-reverse}
-@keyframes dr{from{transform:translateX(-5rem)}to{transform:translateX(5rem)}}
-}
 </style>
 </head>
 <body id="top">
-<div class="wm" aria-hidden="true"><div class="wm-in"><div class="wm-row"><span>إدارة المبيعات</span><span>التسويق الرقمي</span><span>إدارة الصفقات</span><span>علاقات العملاء</span><span>التفاوض</span><span>توزيع المواد الغذائية</span><span>إدارة الفروع</span><span>العلاقات العامة</span><span>استشارات المبيعات</span><span>التقنية والشبكات</span></div></div></div>
-<script>(function(){var r=document.querySelector(".wm-row"),p=r.parentNode,k=[].slice.call(r.children),n=k.length;for(var i=1;i<12;i++){var c=r.cloneNode(false);for(var j=0;j<n;j++)c.appendChild(k[(i*3+j)%n].cloneNode(true));p.appendChild(c)}})();</script>
 <header>
   <div class="wrap">
     <a class="brand" href="#top">محمد علي رضوان</a>
@@ -200,13 +188,6 @@ h2::after{transition:width .8s .25s}
 (function(){
 var N="Mohamed Ali Radwan";
 var R=[
-["إدارة الصفقات","Deal Management","Gestion des transactions"],
-["علاقات العملاء","Client Relations","Relations clients"],
-["التفاوض","Negotiation","Négociation"],
-["توزيع المواد الغذائية","Food Distribution","Distribution alimentaire"],
-["إدارة الفروع","Branch Management","Gestion de succursales"],
-["العلاقات العامة","Public Relations","Relations publiques"],
-["استشارات المبيعات","Sales Consulting","Conseil en ventes"],
 ["محمد علي رضوان | مدير مبيعات – بريدة، القصيم",N+" | Sales Manager – Buraydah, Qassim",N+" | Directeur des ventes – Buraydah, Qassim"],
 ["محمد علي رضوان، مدير مبيعات بخبرة 8 سنوات في توزيع المواد الغذائية، ومعرفة بالتسويق الرقمي والتقنية. بريدة، القصيم.",N+", sales manager with 8 years of experience in food distribution, plus digital marketing and tech skills. Buraydah, Qassim.",N+", directeur des ventes avec 8 ans d'expérience dans la distribution alimentaire, et des compétences en marketing digital et en technologie. Buraydah, Qassim."],
 ["محمد علي رضوان | مدير مبيعات",N+" | Sales Manager",N+" | Directeur des ventes"],
